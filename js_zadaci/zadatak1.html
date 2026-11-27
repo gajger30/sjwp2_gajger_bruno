@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zadatak 1</title>
+    <style>
+        body{
+            background-color: #FE4246;
+        }
+        body.zelena{
+            background-color: #0FA5B0;
+        }
+        .naslov{
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 50px;
+            width: 500px;
+            margin-left: 680px;
+            margin-top: 200px;
+        }
+        #gumb{
+            font-family: Arial, Helvetica, sans-serif;
+            border-radius: 10px;
+            height: 40px;
+            width: 200px;
+            background-color: #1A171A;
+            color: white;
+            border-color: transparent;
+            margin-left: 830px;
+            margin-top: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="naslov">BACKGORUND COLOR CHANGER</h1>
+
+    <button id="gumb">CHANGE BACKGORUND</button>
+
+    <script>
+        const gumb = document.getElementById("gumb");
+        gumb.addEventListener('click', () => {
+            document.body.classList.toggle('zelena');
+        });
+    </script>
+</body>
+</html>
