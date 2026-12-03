@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zad 2 priprema za ILV</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #FAF9F6;
+      justify-items: center;
+      margin-top: 250px;
+    }
+
+    h1 {
+      font-size: 25px;
+      color: #1E1E1E;
+    }
+
+    #kviz {
+      width: 400px;
+      background-color: cornsilk;
+      justify-items: center;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 5px 38px 3px rgba(0, 0, 0, 0.26);
+      -webkit-box-shadow: 0px 5px 38px 3px rgba(0, 0, 0, 0.26);
+    }
+
+    button {
+      display: block;
+      margin: 10px 0;
+      padding: 8px;
+      width: 250px;
+      cursor: pointer;
+      border-radius: 10px;
+      border-color: #1E1E1E;
+
+    }
+
+    #poruka {
+      font-weight: bold;
+      margin-top: 15px;
+      color: #1E1E1E;
+    }
+
+    #vrijeme {
+      margin-top: 15px;
+      color: #1E1E1E;
+    }
+
+    #rezultat {
+      margin-top: 20px;
+      color: #1E1E1E;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="kviz">
+    <h1>KVIZ ZNANJA</h1>
+
+    <p id="brojPitanja"></p>
+
+    <h3 id="pitanje"></h3>
+
+    <div id="odgovori"></div>
+
+    <p id="poruka"></p>
+
+    <p id="vrijeme">Vrijeme: 10 sekundi</p>
+
+    <p id="rezultat"></p>
+    <button id="novaIgra" style="display:none;">
+      Nova igra
+    </button>
+  </div>
+  <script>
+    // Objekt s pitanjima i odgovorima
+
+    const pitanja = [
+      {
+        pitanje: "Koji je glavni grad Hrvatske?",
+        odgovori: ["Split", "Zagreb", "Rijeka"],
+        tocno: 1
+      },
+      {
+        pitanje: "Koliko je 5 + 5?",
+        odgovori: ["10", "15", "20"],
+        tocno: 0
+      },
+      {
+        pitanje: "Koji je najveći planet?",
+        odgovori: ["Mars", "Zemlja", "Jupiter"],
+        tocno: 2
+      },
+      {
+        pitanje: "Koliko dana ima tjedan?",
+        odgovori: ["5", "7", "10"],
+        tocno: 1
+      },
+      {
+        pitanje: "Koji je programski jezik za web stranice?",
+        odgovori: ["JavaScript", "Photoshop", "Excel"],
+        tocno: 0
+      }
+    ];
+
+    let trenutniIndex = 0;
+    let brojTocnih = 0;
+    let vrijeme = 10;
+    let timer;
+
+    // Dohvaćanje elemenata
+    const pitanje = document.getElementById("pitanje");
+    const odgovori = document.getElementById("odgovori");
+    const poruka = document.getElementById("poruka");
+    const vrijemeTekst = document.getElementById("vrijeme");
+    const brojPitanja = document.getElementById("brojPitanja");
+    const rezultat = document.getElementById("rezultat");
+    const novaIgra = document.getElementById("novaIgra");
+
+    // Funkcija za prikaz pitanja
+    function prikaziPitanje() {
+
+      clearInterval(timer);
+
+      if (trenutniIndex >= pitanja.length) {
+        zavrsiKviz();
+        return;
+      }
+
+      const trenutno = pitanja[trenutniIndex];
+      pitanje.textContent = trenutno.pitanje;
+      brojPitanja.textContent =
+        "Pitanje " + (trenutniIndex + 1) + " / " + pitanja.length;
+      poruka.textContent = "";
+      odgovori.innerHTML = "";
+
+      trenutno.odgovori.forEach(function (odgovor, index) {
+        const gumb = document.createElement("button");
+        gumb.textContent = odgovor;
+        gumb.addEventListener("click", function () {
+          provjeriOdgovor(index);
+        });
+        odgovori.appendChild(gumb);
+      });
+
+      // Pokretanje vremena
+      vrijeme = 10;
+      vrijemeTekst.textContent = "Vrijeme: " + vrijeme + " sekundi";
+
+      timer = setInterval(function () {
+        vrijeme--;
+        vrijemeTekst.textContent =
+          "Vrijeme: " + vrijeme + " sekundi";
+        if (vrijeme <= 0) {
+          clearInterval(timer);
+          poruka.textContent = "Vrijeme je isteklo!";
+          odgovori.querySelectorAll("button").forEach(function (gumb) {
+            gumb.disabled = true;
+          });
+          setTimeout(sljedecePitanje, 2000);
+        }
+      }, 1000);
+    }
+
+    // Funkcija za provjeru odgovora
+    function provjeriOdgovor(odabir) {
+      clearInterval(timer);
+      const trenutno = pitanja[trenutniIndex];
+      if (odabir === trenutno.tocno) {
+        poruka.textContent = "Točan odgovor!";
+        brojTocnih++;
+      } else {
+        poruka.textContent = "Netočan odgovor!";
+      }
+      // Onemogućavanje gumba
+      odgovori.querySelectorAll("button").forEach(function (gumb) {
+        gumb.disabled = true;
+      });
+      // Nakon 2 sekunde sljedeće pitanje
+      setTimeout(sljedecePitanje, 2000);
+    }
+
+    // Funkcija za sljedeće pitanje
+    function sljedecePitanje() {
+      trenutniIndex++;
+      prikaziPitanje();
+    }
+
+    // Funkcija za završetak kviza
+    function zavrsiKviz() {
+      clearInterval(timer);
+      pitanje.textContent = "Kviz je završen!";
+      brojPitanja.textContent = "";
+      odgovori.innerHTML = "";
+      poruka.textContent = "";
+      vrijemeTekst.textContent = "";
+      rezultat.textContent =
+        "Broj točnih odgovora: " + brojTocnih + " / " + pitanja.length;
+      novaIgra.style.display = "block";
+    }
+
+    // Funkcija za novu igru
+    function resetirajIgru() {
+      trenutniIndex = 0;
+      brojTocnih = 0;
+      rezultat.textContent = "";
+      novaIgra.style.display = "none";
+      prikaziPitanje();
+    }
+
+    // Povezivanje gumba za novu igru
+    novaIgra.addEventListener("click", resetirajIgru);
+
+    // Pokretanje kviza
+    prikaziPitanje();
+  </script>
+
+</body>
+
+</html>

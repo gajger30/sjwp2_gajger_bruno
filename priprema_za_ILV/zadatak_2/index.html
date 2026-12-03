@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zad 2 priprema za ILV</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background-color: white;
+      width: 380px;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    #povrsina {
+      width: 100%;
+      height: 200px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .stanje-mirovanje {
+      background-color: gray;
+    }
+
+    .stanje-cekanje {
+      background-color: red;
+    }
+
+    .stanje-klikni {
+      background-color: green;
+    }
+
+    .stanje-prerano {
+      background-color: orange;
+    }
+
+    .stanje-gotovo {
+      background-color: blue;
+    }
+
+    .gumbi {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    #btnPokreni {
+      background-color: green;
+    }
+
+    #btnOtkazi {
+      background-color: red;
+    }
+
+    #btnPonovi {
+      background-color: gray;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Reakcijski test</h2>
+    <div id="povrsina" class="stanje-mirovanje">Klikni "Pokreni" za početak</div>
+    <div class="gumbi">
+      <button id="btnPokreni">Pokreni</button>
+      <button id="btnOtkazi" disabled>Otkaži</button>
+      <button id="btnPonovi">Ponovi</button>
+    </div>
+    <script>
+      const povrsina = document.getElementById("povrsina");
+      const btnPokreni = document.getElementById("btnPokreni");
+      const btnOtkazi = document.getElementById("btnOtkazi");
+      const btnPonovi = document.getElementById("btnPonovi");
+      let timer;
+      let pocetak;
+      let stanje = 0;
+      // 0 = mirovanje
+      // 1 = cekanje
+      // 2 = klikni
+      // 3 = gotovo
+
+      function pokreniTest() {
+        if (stanje == 1 || stanje == 2) {
+          return;
+        }
+
+        stanje = 1;
+
+        btnPokreni.disabled = true;
+        btnOtkazi.disabled = false;
+
+        povrsina.className = "stanje-cekanje";
+        povrsina.textContent = "Čekaj zeleno svjetlo...";
+
+        let vrijeme = Math.floor(Math.random() * 4000) + 1000;
+
+        timer = setTimeout(function () {
+          stanje = 2;
+          btnOtkazi.disabled = true;
+          pocetak = performance.now();
+          povrsina.className = "stanje-klikni";
+          povrsina.textContent = "KLIKNI ODMAH!";
+        }, vrijeme);
+      }
+
+      function klikNaPovrsinu() {
+        if (stanje == 1) {
+          clearTimeout(timer);
+          stanje = 3;
+          btnOtkazi.disabled = true;
+          povrsina.className = "stanje-prerano";
+          povrsina.textContent = "Prerano! Klikni Ponovi.";
+        }
+        else if (stanje == 2) {
+          let kraj = performance.now();
+          let rezultat = Math.round(kraj - pocetak);
+          stanje = 3;
+          povrsina.className = "stanje-gotovo";
+          povrsina.textContent = "Vrijeme reakcije: " + rezultat + " ms";
+        }
+      }
+
+      function otkaziTest() {
+        if (stanje == 1) {
+          clearTimeout(timer);
+          stanje = 0;
+          btnPokreni.disabled = false;
+          btnOtkazi.disabled = true;
+          povrsina.className = "stanje-mirovanje";
+          povrsina.textContent = "Test otkazan.";
+        }
+      }
+
+      function ponoviTest() {
+        clearTimeout(timer);
+        stanje = 0;
+        btnPokreni.disabled = false;
+        btnOtkazi.disabled = true;
+        povrsina.className = "stanje-mirovanje";
+        povrsina.textContent = 'Klikni "Pokreni" za početak';
+      }
+
+      // Povezivanje gumba s funkcijama
+      btnPokreni.addEventListener("click", pokreniTest);
+      btnOtkazi.addEventListener("click", otkaziTest);
+      btnPonovi.addEventListener("click", ponoviTest);
+
+      // Klik na površinu
+      povrsina.addEventListener("click", klikNaPovrsinu);
+
+    </script>
+</body>
+
+</html>
