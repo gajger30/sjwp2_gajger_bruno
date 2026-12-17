@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatski semafor</title>
+
+    <style>
+        #semafor {
+            background-color: black;
+            width: 100px;
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .svjetlo {
+            width: 80px;
+            height: 80px;
+            background-color: gray;
+            border-radius: 50%;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Automatski semafor</h1>
+
+    <div id="semafor">
+        <div id="crvena" class="svjetlo"></div>
+        <div id="zuta" class="svjetlo"></div>
+        <div id="zelena" class="svjetlo"></div>
+    </div>
+
+    <p id="stanje">Semafor je isključen.</p>
+
+    <button id="pokreni">Pokreni</button>
+    <button id="zaustavi">Zaustavi</button>
+
+    <script>
+        const crvena = document.getElementById("crvena");
+        const zuta = document.getElementById("zuta");
+        const zelena = document.getElementById("zelena");
+        const stanje = document.getElementById("stanje");
+
+        const semafor = {
+            ukljucen: false,
+            timer: null,
+
+            ugasiSvjetla() {
+                crvena.style.backgroundColor = "gray";
+                zuta.style.backgroundColor = "gray";
+                zelena.style.backgroundColor = "gray";
+            },
+
+            promijeniBoju(boja) {
+                this.ugasiSvjetla();
+
+                if (boja === "crvena") {
+                    crvena.style.backgroundColor = "red";
+                } else if (boja === "zuta") {
+                    zuta.style.backgroundColor = "yellow";
+                } else if (boja === "zelena") {
+                    zelena.style.backgroundColor = "green";
+                }
+
+                stanje.textContent = "Aktivna boja: " + boja;
+            },
+
+            sekvenca() {
+                this.promijeniBoju("crvena");
+
+                this.timer = setTimeout(() => {
+                    this.promijeniBoju("zuta");
+
+                    this.timer = setTimeout(() => {
+                        this.promijeniBoju("zelena");
+
+                        this.timer = setTimeout(() => {
+                            this.sekvenca();
+                        }, 3000);
+
+                    }, 1000);
+
+                }, 3000);
+            },
+
+            pokreni() {
+                if (this.ukljucen) {
+                    return;
+                }
+
+                this.ukljucen = true;
+                this.sekvenca();
+            },
+
+            zaustavi() {
+                this.ukljucen = false;
+                clearTimeout(this.timer);
+                this.ugasiSvjetla();
+                stanje.textContent = "Semafor je isključen.";
+            }
+        };
+
+        document.getElementById("pokreni")
+            .addEventListener("click", () => {
+                semafor.pokreni();
+            });
+
+        document.getElementById("zaustavi")
+            .addEventListener("click", () => {
+                semafor.zaustavi();
+            });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primjer petog zadatka</title>
+
+    <style>
+        #kvadrat {
+            background-color: gray;
+            height: 100px;
+            width: 100px;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>Igra skupljanja bodova</h1>
+    <p id="bodovi">Bodovi: 0</p>
+    <button id="kvadrat">Klikni!</button>
+    <p id="poruka"></p>
+    <button id="pokreni">Pokreni</button>
+
+    <script>
+        const kvadrat = document.getElementById("kvadrat");
+        const bodovi = document.getElementById("bodovi");
+        const poruka = document.getElementById("poruka");
+        const gumb = document.getElementById("pokreni");
+        let brojac = 0;
+
+        kvadrat.disabled = true;
+
+        kvadrat.addEventListener('click', () => {
+            brojac++;
+            bodovi.textContent = "Bodovi: " + brojac;
+        });
+
+        gumb.addEventListener('click', () => {
+            brojac = 0;
+            bodovi.textContent = "Bodovi: " + brojac;
+
+            kvadrat.disabled = false;
+            gumb.disabled = true;
+
+            kvadrat.style.backgroundColor = "green";
+            poruka.textContent = "Igra je aktivna!";
+
+            setTimeout(() => {
+                kvadrat.style.backgroundColor = "red";
+                poruka.textContent = "Igra je gotova.";
+
+                kvadrat.disabled = true;
+                gumb.disabled = false;
+            }, 5000);
+        });
+
+
+
+
+    </script>
+</body>
+
+</html>
