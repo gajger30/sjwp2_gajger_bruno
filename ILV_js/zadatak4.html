@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zadatak 4</title>
+
+  <style>
+    #crvena {
+      width: 80px;
+      height: 80px;
+      background-color: gray;
+      border-radius: 50%;
+
+    }
+
+    #zuta {
+      width: 80px;
+      height: 80px;
+      background-color: gray;
+      border-radius: 50%;
+
+    }
+
+    #zelena {
+      width: 80px;
+      height: 80px;
+      background-color: gray;
+      border-radius: 50%;
+
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+  <div id="crvena"></div>
+  <div id="zuta"></div>
+  <div id="zelena"></div>
+
+
+  <button id="pokreni">Pokreni</button>
+  <button id="zaustavi">Zaustavi</button>
+
+  <script>
+
+    const crveno = document.getElementById("crvena");
+    const zuto = document.getElementById("zuta");
+    const zeleno = document.getElementById("zelena");
+    const pokreni = document.getElementById("pokreni");
+    const zaustavi = document.getElementById("zaustavi");
+    crveno.disabled = false;
+
+
+    pokreni.addEventListener('click', () => {
+      crveno.style.backgroundColor = "red";
+      const timerId = setTimeout(() => {
+        zuto.style.backgroundColor = "yellow";
+        setTimeout(() => {
+          zeleno.style.backgroundColor = "green";
+          zuto.style.backgroundColor = "gray";
+          crveno.style.backgroundColor = "gray";
+          setTimeout(() => {
+            zeleno.style.backgroundColor = "gray";
+            zuto.style.backgroundColor = "yellow";
+            crveno.style.backgroundColor = "gray";
+            setTimeout(() => {
+              zeleno.style.backgroundColor = "gray";
+              zuto.style.backgroundColor = "gray";
+              crveno.style.backgroundColor = "red";
+
+            }, 2000);
+
+          }, 2000);
+
+        }, 2000);
+      }, 2000);
+
+    });
+    zaustavi.addEventListener('click', () => {
+
+      clearTimeout(timerId);
+
+    });
+
+
+
+
+
+  </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>zadatak 1</title>
+</head>
+<style>
+
+
+
+</style>
+
+<body>
+
+  <h1>Dobrodošli</h1>
+  <input type="text" name="poruka" id="poruka">
+  <button id="gumb">Prikaži poruku</button>
+  <p id="prikaziPoruku"> </p>
+
+
+  <script>
+
+    let gumb = document.getElementById("gumb");
+    let prikaziPoruku = document.getElementById("prikaziPoruku");
+    let poruka = document.getElementById("poruka");
+
+
+    gumb.addEventListener('click', () => {
+      prikaziPoruku.textContent = poruka.value;
+    });
+
+  </script>
+</body>
+
+</html>

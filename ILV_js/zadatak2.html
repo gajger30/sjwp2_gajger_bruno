@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>zadatak 2</title>
+  <style>
+
+  </style>
+</head>
+
+<body>
+  <h1>Promjena izgleda</h1>
+  <p id="tekst">neki tekst</p>
+  <button id="crvena">crvena</button>
+  <button id="plava">plava</button>
+  <button id="zelena">zelena</button>
+
+  <script>
+    let tekst = document.getElementById("tekst");
+    let crvena = document.getElementById("crvena");
+    let plava = document.getElementById("plava");
+    let zelena = document.getElementById("zelena");
+
+    crvena.addEventListener('click', () => {
+      tekst.style.color = "red";
+    });
+    plava.addEventListener('click', () => {
+      tekst.style.color = "blue";
+    });
+    zelena.addEventListener('click', () => {
+      tekst.style.color = "green";
+    });
+
+  </script>
+</body>
+
+</html>
